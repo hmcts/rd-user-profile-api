@@ -36,7 +36,7 @@ def versions = [
         junit              : '5.14.4',
         junitPlatform      : '1.14.4',
         junitPitest        : '1.2.1',
-        lombok             : '1.18.46',
+        lombok             : '1.18.48',
         flywaydb           : '11.20.3',
         sonarPitest        : '0.5',
         reformLogging      : '8.0.0',
