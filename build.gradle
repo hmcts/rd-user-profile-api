@@ -415,7 +415,7 @@ dependencies {
     implementation "com.github.hmcts.java-logging:logging:${versions.reformLogging}"
     implementation "com.github.hmcts.java-logging:logging-appinsights:6.1.9"
 
-    testImplementation 'com.github.hmcts:rd-commons-lib:0.1.4'
+    testImplementation 'com.github.hmcts:rd-commons-lib:0.1.5-rc2'
 
     compileOnly group: 'org.projectlombok', name: 'lombok', version: versions.lombok
     annotationProcessor group: 'org.projectlombok', name: 'lombok', version: versions.lombok
