@@ -2,9 +2,11 @@ package uk.gov.hmcts.reform.userprofileapi;
 
 import au.com.dius.pact.provider.junit5.PactVerificationContext;
 import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
+import au.com.dius.pact.provider.junitsupport.IgnoreNoPactsToVerify;
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.State;
 import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
+import au.com.dius.pact.provider.junitsupport.loader.VersionSelector;
 import au.com.dius.pact.provider.spring.spring7.Spring7MockMvcTestTarget;
 import com.google.common.collect.Maps;
 import feign.Request;
@@ -61,7 +63,10 @@ import static org.mockito.Mockito.when;
 @ExtendWith({SpringExtension.class, MockitoExtension.class})
 @Provider("rd_user_profile_api_service")
 @PactBroker(scheme = "${PACT_BROKER_SCHEME:http}", host = "${PACT_BROKER_URL:localhost}",
-        port = "${PACT_BROKER_PORT:9292}")
+        port = "${PACT_BROKER_PORT:9292}", consumerVersionSelectors = {
+        @VersionSelector(tag = "master")
+})
+@IgnoreNoPactsToVerify
 @Import(UserProfileProviderTestConfiguration.class)
 public class UserProfileProviderTest {
 
