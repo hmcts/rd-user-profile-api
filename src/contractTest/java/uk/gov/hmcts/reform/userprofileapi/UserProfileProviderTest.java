@@ -64,8 +64,8 @@ import static org.mockito.Mockito.when;
 @Provider("rd_user_profile_api_service")
 @PactBroker(scheme = "${PACT_BROKER_SCHEME:http}", host = "${PACT_BROKER_URL:localhost}",
         port = "${PACT_BROKER_PORT:9292}", consumerVersionSelectors = {
-        @VersionSelector(tag = "master")
-})
+            @VersionSelector(tag = "master")
+        })
 @IgnoreNoPactsToVerify
 @Import(UserProfileProviderTestConfiguration.class)
 public class UserProfileProviderTest {
