@@ -6,7 +6,8 @@ import au.com.dius.pact.provider.junitsupport.IgnoreNoPactsToVerify;
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.State;
 import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
-import au.com.dius.pact.provider.junitsupport.loader.VersionSelector;
+import au.com.dius.pact.provider.junitsupport.loader.PactBrokerConsumerVersionSelectors;
+import au.com.dius.pact.provider.junitsupport.loader.SelectorBuilder;
 import au.com.dius.pact.provider.spring.spring7.Spring7MockMvcTestTarget;
 import com.google.common.collect.Maps;
 import feign.Request;
@@ -63,9 +64,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith({SpringExtension.class, MockitoExtension.class})
 @Provider("rd_user_profile_api_service")
 @PactBroker(scheme = "${PACT_BROKER_SCHEME:http}", host = "${PACT_BROKER_URL:localhost}",
-        port = "${PACT_BROKER_PORT:9292}", consumerVersionSelectors = {
-            @VersionSelector(tag = "master")
-        })
+        port = "${PACT_BROKER_PORT:9292}")
 @IgnoreNoPactsToVerify
 @Import(UserProfileProviderTestConfiguration.class)
 public class UserProfileProviderTest {
