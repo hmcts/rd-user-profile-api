@@ -32,15 +32,16 @@ public class JsonFeignResponseUtil {
     }
 
     public static Optional<Object> decode(Response response,  Object clazz) {
-        if (response.body() == null) {
-            return Optional.empty();
+        Optional<Object> result = Optional.empty();
+        if (response.body() != null) {
+            try {
+                result = Optional.of(json.readValue(response.body().asReader(Charset.defaultCharset()),
+                        (Class<Object>)clazz));
+            } catch (IOException | JacksonException e) {
+                result = Optional.empty();
+            }
         }
-        try {
-            return Optional.of(json.readValue(response.body().asReader(Charset.defaultCharset()),
-                    (Class<Object>)clazz));
-        } catch (IOException | JacksonException e) {
-            return Optional.empty();
-        }
+        return result;
     }
 
     public static ResponseEntity<Object> toResponseEntity(Response response, Object  clazz) {
