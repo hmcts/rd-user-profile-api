@@ -97,7 +97,7 @@ class UserProfileCreatorTest {
     void testCreateUserProfileSuccessfully() {
 
         when(idamService.registerUser(any())).thenReturn(idamRegistrationInfo);
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(userProfileRepository.save(any(UserProfile.class))).thenReturn(userProfile);
 
         UserProfile response = userProfileCreator.create(userProfileCreationData, "SRD");
@@ -111,7 +111,7 @@ class UserProfileCreatorTest {
 
         InOrder inOrder = inOrder(idamService, userProfileRepository);
         inOrder.verify(idamService, times(1)).registerUser(any(IdamRegisterUserRequest.class));
-        verify(userProfileRepository, times(1)).findByEmail(any());
+        verify(userProfileRepository, times(1)).findByEmailIgnoreCase(any());
         inOrder.verify(userProfileRepository, times(1)).save(any(UserProfile.class));
         verify(auditRepository, times(1)).save(any(Audit.class));
 
@@ -121,7 +121,7 @@ class UserProfileCreatorTest {
     void testCreateUserProfileSuccessfullyProfileDataHasStatusPopulated() {
 
         when(idamService.registerUser(any())).thenReturn(idamRegistrationInfo);
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(userProfileRepository.save(any(UserProfile.class))).thenReturn(userProfile);
 
         userProfileCreationData.setStatus(IdamStatus.PENDING);
@@ -136,7 +136,7 @@ class UserProfileCreatorTest {
 
         InOrder inOrder = inOrder(idamService, userProfileRepository);
         inOrder.verify(idamService, times(1)).registerUser(any(IdamRegisterUserRequest.class));
-        verify(userProfileRepository, times(1)).findByEmail(any());
+        verify(userProfileRepository, times(1)).findByEmailIgnoreCase(any());
         inOrder.verify(userProfileRepository, times(1)).save(any(UserProfile.class));
 
         verify(auditRepository, times(1)).save(any(Audit.class));
@@ -148,14 +148,14 @@ class UserProfileCreatorTest {
     @Test
     void testThrowRuntimeWhenCreateUserProfileFailsToSave() {
         when(idamService.registerUser(any())).thenReturn(idamRegistrationInfo);
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(userProfileRepository.save(any(UserProfile.class))).thenThrow(new RuntimeException());
 
         assertThrows(RuntimeException.class, () -> userProfileCreator.create(userProfileCreationData, "SRD"));
 
         InOrder inOrder = inOrder(idamService, userProfileRepository);
         inOrder.verify(idamService, times(1)).registerUser(any(IdamRegisterUserRequest.class));
-        verify(userProfileRepository, times(1)).findByEmail(any());
+        verify(userProfileRepository, times(1)).findByEmailIgnoreCase(any());
         inOrder.verify(userProfileRepository, times(1)).save(any(UserProfile.class));
 
         verify(auditRepository, times(1)).save(any(Audit.class));
@@ -164,7 +164,7 @@ class UserProfileCreatorTest {
     @Test
     void test_throw_409_status_code_when_user_already_exist() {
 
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.ofNullable(userProfile));
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.ofNullable(userProfile));
         UserProfile userProfile = userProfileCreator.create(userProfileCreationData, "SRD");
         assertThat(userProfile).isNotNull();
         assertThat(userProfile.getIdamRegistrationResponse()).isEqualTo(409);
@@ -176,7 +176,7 @@ class UserProfileCreatorTest {
     void test_throw_IdamServiceException_when_idam_registration_fail() {
 
         idamRegistrationInfo = new IdamRegistrationInfo(status(BAD_REQUEST).build());
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(idamService.registerUser(any(IdamRegisterUserRequest.class))).thenReturn(idamRegistrationInfo);
         assertThatThrownBy(() -> userProfileCreator.create(userProfileCreationData, "SRD"))
                 .isExactlyInstanceOf(IdamServiceException.class);
@@ -192,7 +192,7 @@ class UserProfileCreatorTest {
         roles.add("pui-case-manager");
         idamRegistrationInfo = new IdamRegistrationInfo(status(CONFLICT).build());
 
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(userProfileRepository.save(any(UserProfile.class))).thenReturn(userProfile);
         when(idamService.registerUser(any(IdamRegisterUserRequest.class))).thenReturn(idamRegistrationInfo);
         when(idamRolesInfo.getRoles()).thenReturn(roles);
@@ -209,7 +209,7 @@ class UserProfileCreatorTest {
         ReflectionTestUtils.setField(userProfileCreator, "sidamGetUri", "/api/v1/users/");
 
         UserProfile responseUserProfile = userProfileCreator.create(userProfileCreationData, null);
-        verify(userProfileRepository, times(1)).findByEmail(any());
+        verify(userProfileRepository, times(1)).findByEmailIgnoreCase(any());
         verify(userProfileRepository, times(1)).save(any(UserProfile.class));
         verify(auditRepository, times(1)).save(any(Audit.class));
         verify(auditRepository, times(1)).save(any(Audit.class));
@@ -228,7 +228,7 @@ class UserProfileCreatorTest {
 
         idamRegistrationInfo = new IdamRegistrationInfo(status(CONFLICT).build());
 
-        when(userProfileRepository.findByEmail(any(String.class))).thenReturn(Optional.empty());
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.empty());
         when(userProfileRepository.save(any(UserProfile.class))).thenReturn(userProfile);
         when(idamService.registerUser(any(IdamRegisterUserRequest.class))).thenReturn(idamRegistrationInfo);
         when(idamRolesInfo.getRoles()).thenReturn(null);
@@ -245,7 +245,7 @@ class UserProfileCreatorTest {
         ReflectionTestUtils.setField(userProfileCreator, "sidamGetUri", "/api/v1/users/");
 
         UserProfile responseUserProfile = userProfileCreator.create(userProfileCreationData, null);
-        verify(userProfileRepository, times(1)).findByEmail(any());
+        verify(userProfileRepository, times(1)).findByEmailIgnoreCase(any());
         verify(userProfileRepository, times(1)).save(any(UserProfile.class));
         verify(auditRepository, times(1)).save(any(Audit.class));
         verify(idamRolesInfo, times(1)).getRoles();

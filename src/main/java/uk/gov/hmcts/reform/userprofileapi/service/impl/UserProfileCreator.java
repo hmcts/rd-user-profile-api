@@ -79,7 +79,7 @@ public class UserProfileCreator implements ResourceCreator<UserProfileCreationDa
 
         log.debug("Before userProfileRepository");
         // check if user already in UP then
-        Optional<UserProfile> optionalExistingUserProfile = userProfileRepository.findByEmail(profileData.getEmail()
+        Optional<UserProfile> optionalExistingUserProfile = userProfileRepository.findByEmailIgnoreCase(profileData.getEmail()
                 .toLowerCase());
         UserProfile userProfile = optionalExistingUserProfile.orElse(null);
         if (null != userProfile) {
