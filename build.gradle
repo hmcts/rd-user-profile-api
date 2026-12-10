@@ -11,13 +11,13 @@ plugins {
     id 'jacoco'
     id 'pmd'
     id 'project-report'
-    id 'com.github.ben-manes.versions' version '0.57.0'
+    id 'com.github.ben-manes.versions' version '0.67.0'
     id "info.solidsoft.pitest" version '1.15.0'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.sonarqube' version '7.3.1.8318'
+    id 'org.sonarqube' version '7.6.0.18749'
     id 'org.springframework.boot' version '4.1.3'
     id "org.flywaydb.flyway" version "11.20.3"
-    id 'au.com.dius.pact' version '4.7.3'
+    id 'au.com.dius.pact' version '4.7.7'
     id 'org.owasp.dependencycheck' version '12.2.2'
     id 'net.serenity-bdd.serenity-gradle-plugin' version '4.3.2'
 }
@@ -36,21 +36,21 @@ ext {
 ext['groovy.version'] = '4.0.28'
 
 def versions = [
-        junit              : '5.14.4',
-        junitPlatform      : '1.14.4',
+        junit              : '5.14.5',
+        junitPlatform      : '1.14.5',
         junitPitest        : '1.2.1',
-        lombok             : '1.18.46',
+        lombok             : '1.18.48',
         flywaydb           : '11.20.3',
         sonarPitest        : '0.5',
         reformLogging      : '8.0.0',
         serenity           : '4.2.34',
-        pact_version       : '4.7.3',
+        pact_version       : '4.7.7',
         launchDarklySdk    : '5.10.9',
         log4j              : '2.26.1',
         feign              : '3.8.0',
         reformS2sClient    : '6.1.2',
         testContainer_postgresql: '1.21.4',
-        bouncycastle       : '1.85',
+        bouncycastle       : '1.87',
         logback            : '1.5.12',
         okio               : '3.17.0'
 ]
@@ -177,7 +177,7 @@ configurations {
 }
 
 pmd {
-    toolVersion = "7.26.0"
+    toolVersion = "7.30.0"
     ignoreFailures = true
     sourceSets = [sourceSets.main, sourceSets.test, sourceSets.integrationTest, sourceSets.functionalTest, sourceSets.smokeTest]
     reportsDir = file("$project.buildDir/reports/pmd")
@@ -282,7 +282,7 @@ runProviderPactVerification.dependsOn contractTest
 runProviderPactVerification.finalizedBy pactVerify
 
 jacoco {
-    toolVersion = "0.8.15"
+    toolVersion = "0.8.16"
 }
 
 jacocoTestReport {
@@ -361,43 +361,43 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-flyway'
 
     implementation group: 'org.springframework.retry', name: 'spring-retry', version: '2.0.13'
-    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.20.0'
+    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.22.0'
 
     implementation group: 'org.springdoc', name: 'springdoc-openapi-starter-webmvc-ui', version: '3.2.0'
     implementation group: 'org.springframework.cloud', name: 'spring-cloud-starter-bootstrap'
     implementation group: 'org.bouncycastle', name: 'bcpkix-jdk18on', version: versions.bouncycastle
 
-    implementation group: 'com.github.ben-manes.caffeine', name: 'caffeine', version: '3.2.4'
+    implementation group: 'com.github.ben-manes.caffeine', name: 'caffeine', version: '3.3.1'
 
     implementation group: 'io.github.openfeign', name: 'feign-okhttp'
-    implementation group: 'com.squareup.okhttp3', name: 'okhttp-jvm', version: '5.4.0'
+    implementation group: 'com.squareup.okhttp3', name: 'okhttp-jvm', version: '5.5.1'
 
     implementation group: 'com.github.hmcts', name: 'service-auth-provider-java-client', version: versions.reformS2sClient
-    implementation group: 'com.auth0', name: 'java-jwt', version: '4.6.0'
+    implementation group: 'com.auth0', name: 'java-jwt', version: '4.6.2'
 
     implementation group: 'com.launchdarkly', name: 'launchdarkly-java-server-sdk', version: versions.launchDarklySdk
 
     implementation group: 'io.jsonwebtoken', name: 'jjwt', version:'0.9.1'
     implementation 'com.github.hmcts:idam-java-client:4.0.0'
-    implementation group: 'com.nimbusds', name: 'nimbus-jose-jwt', version: '10.9.1'
+    implementation group: 'com.nimbusds', name: 'nimbus-jose-jwt', version: '10.11'
 
     implementation group: 'org.flywaydb', name: 'flyway-database-postgresql'
 
-    implementation group: 'org.postgresql', name: 'postgresql', version: '42.7.13'
+    implementation group: 'org.postgresql', name: 'postgresql', version: '42.7.15'
     implementation group: 'jakarta.el', name: 'jakarta.el-api', version: '6.0.1'
-    implementation group: 'com.google.guava', name: 'guava', version: '33.6.0-jre'
+    implementation group: 'com.google.guava', name: 'guava', version: '33.7.2-jre'
 
     implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: versions.log4j
     implementation group: 'org.apache.logging.log4j', name: 'log4j', version: versions.log4j
     implementation group: 'org.apache.logging.log4j', name: 'log4j-to-slf4j', version: versions.log4j
-    implementation group: 'com.microsoft.azure', name: 'applicationinsights-core', version: '3.7.9'
+    implementation group: 'com.microsoft.azure', name: 'applicationinsights-core', version: '3.7.10'
 
 
     testImplementation group: 'org.testcontainers', name: 'postgresql', version: versions.testContainer_postgresql
     testImplementation group: 'org.testcontainers', name: 'junit-jupiter', version: versions.testContainer_postgresql
     testImplementation group: 'org.testcontainers', name: 'testcontainers', version: versions.testContainer_postgresql
 
-    testImplementation ("org.mockito:mockito-core:5.23.0") {
+    testImplementation ("org.mockito:mockito-core:5.25.0") {
         exclude group: "net.bytebuddy", module: "byte-buddy"
         exclude group: "net.bytebuddy", module: "byte-buddy-agent"
     }
@@ -406,9 +406,9 @@ dependencies {
         exclude group: "net.bytebuddy", module: "byte-buddy-agent"
     }
     testImplementation group: 'net.bytebuddy', name: 'byte-buddy', version: '1.18.11'
-    testImplementation group: 'net.bytebuddy', name: 'byte-buddy-agent', version: '1.18.11'
+    testImplementation group: 'net.bytebuddy', name: 'byte-buddy-agent', version: '1.18.17-jdk5'
 
-    testImplementation group: 'org.mockito', name: 'mockito-junit-jupiter', version: '5.23.0'
+    testImplementation group: 'org.mockito', name: 'mockito-junit-jupiter', version: '5.25.0'
     testImplementation group: 'org.powermock', name: 'powermock-api-mockito2', version: '2.0.9'
 
     implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: versions.log4j
@@ -444,7 +444,7 @@ dependencies {
     }
 
     testImplementation group: 'org.codehaus.sonar-plugins', name: 'sonar-pitest-plugin', version: versions.sonarPitest
-    testImplementation group: 'com.squareup.okhttp3', name: 'okhttp', version: '5.4.0'
+    testImplementation group: 'com.squareup.okhttp3', name: 'okhttp', version: '5.5.1'
     testImplementation group: 'com.github.mifmif', name: 'generex', version: '1.0.2'
     testImplementation 'com.github.hmcts:fortify-client:1.4.10:all'
 

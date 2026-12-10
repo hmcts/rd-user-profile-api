@@ -101,6 +101,11 @@ public class UserProfileProviderTest {
         context.verifyInteraction();
     }
 
+    @PactBrokerConsumerVersionSelectors
+    public static SelectorBuilder consumerVersionSelectors() {
+        return new SelectorBuilder().mainBranch().deployedOrReleased();
+    }
+
     @BeforeEach
     void beforeCreate(PactVerificationContext context) {
         Spring7MockMvcTestTarget testTarget = new Spring7MockMvcTestTarget();
