@@ -184,6 +184,25 @@ class CreateNewUserProfileIntTest extends AuthorizationEnabledIntegrationTest {
     }
 
     @Test
+    void should_return_201_and_create_user_profile_resource_with_allowed_email_and_be_case_insensitive()
+            throws Exception {
+
+        UserProfileCreationData data = buildCreateUserProfileData();
+        data.setEmail("TeSt@tEsT.com");
+
+        UserProfileCreationResponse createdResource =
+                userProfileRequestHandlerTest.sendPost(
+                        mockMvc,
+                        APP_BASE_PATH,
+                        data,
+                        CREATED,
+                        UserProfileCreationResponse.class
+                );
+
+        verifyUserProfileCreation(createdResource, CREATED, data);
+    }
+
+    @Test
     void should_return_404_when_create_user_profile_with_invalid_roles_passed() throws Exception {
         UserProfileCreationData data = buildCreateUserProfileData();
         data.setRoles(List.of("puicasemanager"));
