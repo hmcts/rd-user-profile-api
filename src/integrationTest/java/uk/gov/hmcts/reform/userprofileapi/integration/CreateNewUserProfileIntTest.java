@@ -184,7 +184,8 @@ class CreateNewUserProfileIntTest extends AuthorizationEnabledIntegrationTest {
     }
 
     @Test
-    void should_return_201_and_create_user_profile_resource_with_allowed_email_and_be_case_insensitive() throws Exception {
+    void should_return_201_and_create_user_profile_resource_with_allowed_email_and_be_case_insensitive()
+            throws Exception {
 
         UserProfileCreationData data = buildCreateUserProfileData();
         data.setEmail("TeSt@tEsT.com");

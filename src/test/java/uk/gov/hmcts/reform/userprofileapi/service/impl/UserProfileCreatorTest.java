@@ -164,7 +164,8 @@ class UserProfileCreatorTest {
     @Test
     void test_throw_409_status_code_when_user_already_exist() {
 
-        when(userProfileRepository.findByEmailIgnoreCase(any(String.class))).thenReturn(Optional.ofNullable(userProfile));
+        when(userProfileRepository.findByEmailIgnoreCase(any(String.class)))
+                .thenReturn(Optional.ofNullable(userProfile));
         UserProfile userProfile = userProfileCreator.create(userProfileCreationData, "SRD");
         assertThat(userProfile).isNotNull();
         assertThat(userProfile.getIdamRegistrationResponse()).isEqualTo(409);
