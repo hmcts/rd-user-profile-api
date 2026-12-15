@@ -18,6 +18,9 @@ public interface UserProfileRepository extends CrudRepository<UserProfile, Long>
     Optional<UserProfile> findByEmail(String email);
 
     @Transactional(readOnly = true)
+    Optional<UserProfile> findByEmailIgnoreCase(String email);
+
+    @Transactional(readOnly = true)
     Optional<UserProfile> findByIdamId(String id);
 
     @Transactional(readOnly = true)
